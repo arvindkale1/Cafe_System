@@ -1,0 +1,23 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<div class="auth-container">
+  <div class="auth-box">
+    <h2>Login</h2>
+    {% if messages %}
+  {% for message in messages %}
+    <div class="alert {{ message.tags }}">
+      {{ message }}
+    </div>
+  {% endfor %}
+{% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+      <input name="username" placeholder="Username">
+      <input type="password" name="password" placeholder="Password">
+      <button class="btn">Login</button>
+    </form>
+    <p>New user? <a href="/accounts/register/">Register</a></p>
+  </div>
+</div>

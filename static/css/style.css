@@ -1,0 +1,288 @@
+/* ================= ROOT THEME ================= */
+:root {
+  --primary: #ff8a3d;
+  --primary-dark: #e66a1f;
+  --bg-main: #f6f7fb;
+  --bg-card: #ffffff;
+  --text-dark: #2b2b2b;
+  --text-muted: #8a8a8a;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: linear-gradient(120deg, #ffb067, #ff8a3d);
+  min-height: 100vh;
+  color: var(--text-dark);
+}
+
+/* ================= APP LAYOUT ================= */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+  width: 260px;
+  background: white;
+  padding: 25px;
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 35px;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text-dark);
+  transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* ================= MAIN CONTENT ================= */
+.main {
+  flex: 1;
+  padding: 30px;
+  background: var(--bg-main);
+  border-radius: 30px 0 0 30px;
+}
+
+/* ================= HEADER ================= */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.header h2 {
+  margin: 0;
+}
+
+.search {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  outline: none;
+}
+
+/* ================= GRID ================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* ================= CARD ================= */
+.card {
+  background: var(--bg-card);
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  margin: 6px 0;
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ================= BADGES ================= */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.veg {
+  background: #e6f8f0;
+  color: #1aa36f;
+}
+
+.nonveg {
+  background: #ffe6e6;
+  color: #d32f2f;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+  width: 100%;
+  padding: 10px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+}
+
+/* ================= FORM ================= */
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  margin-bottom: 14px;
+}
+
+/* ================= AUTH ================= */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-box {
+  width: 380px;
+  background: white;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  animation: slideFade 0.8s ease;
+}
+
+.auth-box h2 {
+  color: var(--primary);
+}
+
+.auth-box a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes slideFade {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= STATUS ================= */
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.pending {
+  background: #fff1e6;
+  color: var(--primary);
+}
+
+.completed {
+  background: #e6f8f0;
+  color: #1aa36f;
+}
+
+/* ================= LOGOUT ================= */
+.logout {
+  margin-top: 30px;
+  background: #ffe0cc;
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.logout:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.alert {
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.alert.success {
+  background: #e6f8f0;
+  color: #1aa36f;
+}
+
+.alert.error {
+  background: #ffe6e6;
+  color: #d32f2f;
+}
+
+/* ---------- TABLE IMPROVEMENTS ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th {
+  text-align: left;
+  padding: 12px;
+  background: #fff3e0;
+  color: #e65100;
+  font-weight: 600;
+}
+
+td {
+  padding: 12px;
+  vertical-align: middle;
+}
+
+tr:not(:last-child) {
+  border-bottom: 1px solid #eee;
+}
+
+.table-img {
+  width: 45px;
+  height: 45px;
+  border-radius: 8px;
+  object-fit: cover;
+}

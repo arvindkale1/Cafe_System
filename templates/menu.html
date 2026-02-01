@@ -1,0 +1,45 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<script src="{% static 'js/main.js' %}"></script>
+
+<div class="app">
+  <div class="sidebar">
+    <div class="logo">☕ Cafe</div>
+    <a href="/">Menu</a>
+    <a href="/orders/">Orders</a>
+    <a href="/accounts/logout/" class="logout">Logout</a>
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <div>
+  <h2>Welcome, {{ request.user.username }} 👋</h2>
+  <p style="color:#777;font-size:14px;">
+    Choose your favorite dish today 🍽
+  </p>
+</div>
+
+      <input class="search" placeholder="Search dishes">
+    </div>
+
+    <div class="grid">
+      {% for d in dishes %}
+      <div class="card">
+        <img src="{{ d.image.url }}">
+        <span class="badge {% if d.dish_type == 'veg' %}veg{% else %}nonveg{% endif %}">
+          {{ d.dish_type|upper }}
+        </span>
+        <h3>{{ d.name }}</h3>
+        <p>{{ d.description }}</p>
+        <b>₹ {{ d.price }}</b>
+
+        <form method="post" action="/pay/{{ d.id }}/">
+          {% csrf_token %}
+          <input name="key" placeholder="Security Key">
+          <button class="btn">Pay Now</button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

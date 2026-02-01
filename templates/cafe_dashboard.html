@@ -1,0 +1,136 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cafe Dashboard</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script src="{% static 'js/main.js' %}"></script>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <div class="sidebar">
+    <div class="logo">☕ Cafe Admin</div>
+
+    <a href="/dashboard/" class="active">📦 Orders</a>
+    <a href="/add-dish/">➕ Add Dish</a>
+    <a href="/accounts/logout/" class="logout">🚪 Logout</a>
+  </div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+
+    <!-- HEADER -->
+    <div class="header">
+      <h2>Orders Dashboard</h2>
+      <input class="search" placeholder="Search orders">
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="grid">
+  <div class="card">
+    <h3>Pending Orders</h3>
+    <p>{{ orders|length }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Completed Today</h3>
+    <p>{{ completed_today }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Total Dishes</h3>
+    <p>{{ dishes|length }}</p>
+  </div>
+</div>
+
+
+    <h3 style="margin-top:30px;">Dish Stock</h3>
+
+<div class="grid">
+  {% for d in dishes %}
+  <div class="card" style="padding:12px;">
+    <div style="display:flex;gap:10px;align-items:center;">
+      <img src="{{ d.image.url }}" class="table-img">
+
+      <div>
+        <strong>{{ d.name }}</strong>
+        <p style="margin:0;font-size:13px;color:#666;">
+          Stock: {{ d.quantity }}
+        </p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+
+
+    <!-- ORDERS LIST -->
+     <h3>Orders to Complete</h3>
+    <h3 style="margin-top:30px;">Pending Orders</h3>
+
+    
+
+<div class="card">
+  <table width="100%">
+    <tr>
+      <th>Customer</th>
+      <th>Dish</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+
+    {% for o in orders %}
+    <tr>
+      <td>{{ o.customer.username }}</td>
+      <td>{{ o.dish.name }}</td>
+      <td><span class="status pending">Pending</span></td>
+      <td>
+        <form method="post" action="/complete/{{ o.id }}/">
+          {% csrf_token %}
+          <input type="checkbox" onchange="this.form.submit()">
+          Completed
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+<h3 style="margin-top:30px;">Completed Orders</h3>
+
+<div class="card">
+  <table>
+    <tr>
+      <th>Customer</th>
+      <th>Dish</th>
+      <th>Status</th>
+    </tr>
+
+    {% for o in completed_orders %}
+    <tr>
+      <td>{{ o.customer.username }}</td>
+      <td>{{ o.dish.name }}</td>
+      <td>
+        <span class="status completed">Completed</span>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="3" style="text-align:center;color:#888;">
+        No completed orders yet
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+
+
+  </div>
+</div>
+
+</body>
+</html>

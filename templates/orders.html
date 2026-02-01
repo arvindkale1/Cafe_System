@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Orders</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script src="{% static 'js/main.js' %}"></script>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <div class="sidebar">
+    <div class="logo">☕ Cafe</div>
+
+    <a href="/">🍽 Menu</a>
+    <a href="/orders/" class="active">📦 My Orders</a>
+    <a href="/accounts/logout/" class="logout">🚪 Logout</a>
+  </div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+
+    <!-- HEADER -->
+    <div class="header">
+      <h2>My Orders</h2>
+      <input class="search" placeholder="Search orders">
+    </div>
+
+    <!-- ORDERS LIST -->
+    <div class="card">
+      <table style="width:100%;">
+        <tr>
+          <th>Dish</th>
+          <th>Price</th>
+          <th>Status</th>
+        </tr>
+
+        {% for o in orders %}
+<tr>
+  <td>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <img src="{{ o.dish.image.url }}" class="table-img">
+      {{ o.dish.name }}
+    </div>
+  </td>
+
+  <td>₹ {{ o.dish.price }}</td>
+
+  <td>
+    {% if o.status == "Completed" %}
+      <span class="status completed">Completed</span>
+    {% else %}
+      <span class="status pending">Pending</span>
+    {% endif %}
+  </td>
+</tr>
+
+{% endfor %}
+
+      </table>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

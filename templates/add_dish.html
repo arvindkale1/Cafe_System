@@ -1,0 +1,34 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<div class="app">
+  <div class="sidebar">
+    <div class="logo">☕ Admin</div>
+    <a href="/dashboard/">Orders</a>
+    <a href="/add-dish/">Add Dish</a>
+    <a href="/accounts/logout/" class="logout">Logout</a>
+  </div>
+
+  <div class="main">
+    <h2>Add New Dish</h2>
+
+    <div class="card">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input name="name" placeholder="Dish Name">
+        <textarea name="description" placeholder="Description"></textarea>
+
+        <select name="dish_type">
+          <option value="veg">Veg</option>
+          <option value="nonveg">Non-Veg</option>
+        </select>
+
+        <input name="price" type="number" placeholder="Price">
+        <input name="quantity" type="number" placeholder="Quantity">
+        <input type="file" name="image">
+
+        <button class="btn">Add Dish</button>
+      </form>
+    </div>
+  </div>
+</div>
